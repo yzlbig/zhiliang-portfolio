@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#182f67">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 1L20 13L37 1V11L24 20V34L16 39V20L3 11Z' fill='%2357baff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=aurora1">
+<link rel="stylesheet" href="style.css?v=figures1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
@@ -24,6 +24,7 @@
  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h5"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
  <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="enlarge" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M8 14 6 22l6-3 6 3-2-8"/></symbol>
@@ -49,7 +50,7 @@
    <h1>余志椋<span>.</span></h1>
    <h2>AI Infra 算法工程师</h2>
    <p>我在头部科技公司做大模型推理优化，<br class="desktop-br">专注低比特量化、投机解码与多卡并行。</p>
-   <div class="actions"><a class="button primary" href="resume.pdf" download="余志椋-AI-Infra-简历.pdf"><svg><use href="#download"/></svg>下载简历</a><button class="button" data-detail="open"><svg><use href="#github"/></svg>开源贡献</button></div>
+   <div class="actions"><a class="button primary" href="resume.pdf?v=figures1" download="余志椋-AI-Infra-简历.pdf"><svg><use href="#download"/></svg>下载简历</a><button class="button" data-detail="open"><svg><use href="#github"/></svg>开源贡献</button></div>
   </div>
  </div>
  <dl class="wrap metrics">
@@ -82,9 +83,9 @@
 <section class="wrap block" id="research">
  <div class="section-title"><h2>科研项目</h2><span>Research</span></div>
  <div class="work-grid">
-  <button class="work" data-detail="phox"><span class="diagram" id="mol"></span><span class="work-body"><span class="tag">第一作者 · A 类国际会议 Oral</span><strong>PHOXRefiner</strong><span class="blurb">固定分子骨架，只修改局部片段，提高候选配体的推荐质量。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
-  <button class="work" data-detail="retro"><span class="diagram" id="flow"></span><span class="work-body"><span class="tag">第二作者 · SCI Q1 已发表</span><strong>RetroMPA</strong><span class="blurb">让逆合成模型同时利用分子结构与化学文本，改善反应物预测。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
-  <button class="work" data-detail="edit"><span class="diagram" id="wave"></span><span class="work-body"><span class="tag">科技部 2030 人工智能重大项目</span><strong>化学大模型知识编辑</strong><span class="blurb">定位承载特定知识的参数，让模型通过局部更新学习新知识。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
+  <button class="work" data-detail="phox"><span class="diagram" id="mol"></span><span class="work-body"><span class="tag">第一作者 · A 类国际会议 Oral</span><strong>PHOXRefiner</strong><span class="blurb">固定分子骨架，只修改局部片段，提高候选配体的推荐质量。</span><span class="explore">查看框架与成果<svg><use href="#plus"/></svg></span></span></button>
+  <button class="work" data-detail="retro"><span class="diagram" id="flow"></span><span class="work-body"><span class="tag">第二作者 · SCI Q1 已发表</span><strong>RetroMPA</strong><span class="blurb">让逆合成模型同时利用分子结构与化学文本，改善反应物预测。</span><span class="explore">查看框架与成果<svg><use href="#plus"/></svg></span></span></button>
+  <button class="work" data-detail="edit"><span class="diagram" id="wave"></span><span class="work-body"><span class="tag">科技部 2030 人工智能重大项目</span><strong>化学大模型知识编辑</strong><span class="blurb">定位承载特定知识的参数，让模型通过局部更新学习新知识。</span><span class="explore">查看框架与成果<svg><use href="#plus"/></svg></span></span></button>
  </div>
 </section>
 <section class="wrap block" id="education">
@@ -102,23 +103,42 @@
 </main>
 <main id="guide" hidden>
  <div class="wrap guide-head"><div class="art"><img src="accelerator.png" alt=""></div>
- <div><span class="guide-tag">豆包电脑端 · 工作</span><h1 tabindex="-1">把一份简历<br>做成个人网站<span>.</span></h1><p>从一份简历开始，让项目能点开、成果看得见。</p>
- <div class="actions"><a class="button primary" href="guide.pdf?v=aurora1" download="用豆包制作个人简历网站.pdf"><svg><use href="#download"/></svg>下载教程 PDF</a><a class="button" href="#about">返回简历</a></div></div></div>
+ <div><span class="guide-tag">豆包电脑端 · 工作</span><h1 tabindex="-1">把一份简历<br>做成个人网站<span>.</span></h1><p>用简历搭好首页，再把论文框架图放进项目，让人一眼看懂你做了什么。</p>
+ <div class="actions"><a class="button primary" href="guide.pdf?v=figures1" download="用豆包制作个人简历网站.pdf"><svg><use href="#download"/></svg>下载教程 PDF</a><a class="button" href="#about">返回简历</a></div></div></div>
  <div class="wrap lesson">
-  <article><h2>先选一个求职方向</h2><p>打开豆包电脑端，选「工作」，上传适合公开展示的简历。选好方向，复制下方提示词。</p>
+  <article><h2>先选一个求职方向</h2><p>打开豆包电脑端，选「工作」，把公开版简历命名为 <code>resume.pdf</code> 后上传。选好方向，复制下方提示词。</p>
    <div class="choices" aria-label="求职方向" role="group"><button aria-pressed="true">技术研发</button><button aria-pressed="false">产品运营</button><button aria-pressed="false">创意设计</button></div>
    <div class="prompt"><div><b>生成网站</b><button class="copy" data-copy="prompt1"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt1"></p></div>
   </article>
   <article><h2>把项目写得更具体</h2><p>把「参与模型优化」写成「我改了什么，在哪种场景下，带来了多大变化」。</p>
    <div class="prompt"><div><b>优化项目和动效</b><button class="copy" data-copy="prompt2"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt2">请把最能代表我能力的项目放在前面，按「问题、我的做法、实际结果」组织详情。正文用 18 像素以上的字号，重点数据随滚动依次出现，项目卡片悬停时亮起，点击展开细节。手机端改成单列。返回完整的 index.html。</p></div>
   </article>
+  <article id="figure-lesson"><h2>给项目配一张框架图</h2>
+   <p>从论文或答辩 PPT 里选一张总览图，导出清晰的 PNG，只保留图和图例。给图片起个好认的文件名，和 <code>index.html</code> 放在同一个文件夹里。</p>
+   <div class="figure-example">
+    <button type="button" class="paper-preview" data-zoom="phox" aria-label="放大 PHOXRefiner 框架图"><img alt="PHOXRefiner 论文图 1" loading="lazy"></button>
+    <div><span class="tag">示例 · PHOXRefiner</span><h3>一句话讲清三块内容</h3><p>左侧生成候选配体，右上角评估它和反应条件的匹配度，右下角筛出得分高、结构多样的候选，用于下一轮训练。</p>
+    <button type="button" class="textbtn" data-zoom="phox"><svg><use href="#enlarge"/></svg>放大看示例</button></div>
+   </div>
+   <p id="pair-help"></p>
+   <div class="prompt"><div><b>加入项目配图</b><button class="copy" data-copy="prompt3"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt3"></p></div>
+  </article>
   <article><h2>打开你的个人主页</h2><p>如果拿到网页文件，保存后双击打开。如果拿到代码，把从 &lt;!doctype html&gt; 到 &lt;/html&gt; 的内容复制进记事本，另存为 <code>index.html</code>，文件类型选「所有文件」，编码选 UTF-8。</p>
-   <p>在浏览器里打开网页，试着点开一个项目。想发给朋友？把文件放进 GitHub 仓库，启用 <a class="doclink" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Pages</a>，就有了能直接分享的网址。</p>
+   <p>双击网页，点开一个项目，试着把图放大。把 <code>index.html</code>、图片和简历 PDF 一起上传到 GitHub 仓库根目录，保留文件名的大小写。启用 <a class="doclink" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Pages</a>，用手机打开生成的网址，确认配图能显示、放大后能拖动。</p>
    <div class="actions"><button class="button primary" id="export-prompts"><svg><use href="#download"/></svg>保存我的提示词</button><a href="#about" class="button">看示例网站</a></div>
   </article>
  </div>
 </main>
 <dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-type"></span><button aria-label="关闭详情" id="close"><svg><use href="#closeIcon"/></svg></button></div><div id="detail-content"></div></dialog>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="view-bar"><div><strong id="viewer-title"></strong><span id="viewer-source"></span></div>
+  <div class="view-actions"><button id="zoom-out" aria-label="缩小" title="缩小"><svg><path d="M3 10h14"/></svg></button>
+  <button id="zoom-fit" title="恢复全图" aria-label="恢复全图">全图</button>
+  <button id="zoom-in" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button>
+  <button id="exit-viewer" aria-label="关闭大图" title="关闭大图"><svg><use href="#closeIcon"/></svg></button></div>
+ </div>
+ <div class="zoom-port" tabindex="0" role="region" aria-label="图像，放大后可拖动或用方向键查看"><img id="full-figure" draggable="false" alt=""></div>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=aurora1"></script>
+<script src="app.js?v=figures1"></script>
 </body></html>

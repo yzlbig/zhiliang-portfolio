@@ -228,3 +228,57 @@ summary,.copy,.textbtn,.explore,.choices button,.other summary,dialog .pr-link{f
  .sky{background:radial-gradient(ellipse at 0 30%,#183875 7%,transparent 72%),linear-gradient(145deg,#2167a7,#1f3672 51%,#443887 87%,#343784)}
 }
 @media(prefers-reduced-motion:reduce){.sky:after{transition:none}}
+/* Research figures */
+.diagram{aspect-ratio:1.68}
+.diagram img{position:absolute;inset:7% 5%;width:90%;height:86%;display:block;object-fit:contain;background:white;border-radius:9px;padding:5px;box-shadow:0 5px 18px #081c5580}
+@media (prefers-reduced-motion:no-preference){
+ .diagram img{transition:transform .5s ease}
+ body:not(.paused) .work:hover .diagram img{transform:scale(1.045)}
+}
+dialog.has-figure{width:min(940px,94%);overscroll-behavior:contain}
+.has-figure .dialog-top{position:sticky;top:0;z-index:2;isolation:isolate}
+.has-figure .dialog-top:before{content:"";position:absolute;inset:-32px -32px -7px;z-index:-1;background:linear-gradient(116deg,#194979,#242d67);border-bottom:1px solid var(--line)}
+.has-figure h2{margin-top:23px}
+.paper-panel{margin:18px 0 24px}
+.paper-preview,.paper-preview img{display:block;width:100%}
+.paper-preview{background:#fff;padding:8px;border-radius:11px;overflow:hidden;cursor:zoom-in;box-shadow:0 4px 24px #09214930}
+.paper-preview:hover{box-shadow:0 0 0 2px #83e3ff}
+.paper-panel .paper-preview img{max-height:48dvh;object-fit:contain}
+.paper-panel figcaption{font-size:17px;line-height:1.8;color:var(--soft)}
+.paper-panel figcaption div{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;font-size:16px;color:var(--blue)}
+.paper-panel .textbtn,.figure-example .textbtn{margin:0;min-height:40px;font-size:16px}
+.figure-example{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:26px;margin:24px 0}
+.figure-example h3{font-size:22px;margin:3px 0}
+.figure-example p{font-size:17px;line-height:1.75;margin-bottom:6px}
+#viewer{padding:0;width:min(96vw,1820px);height:94dvh;max-height:94dvh;max-width:none;overflow:hidden;background:#193971}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:#091535cd}
+.view-bar,.view-actions{display:flex;align-items:center;gap:9px}
+.view-bar{justify-content:space-between;flex:none;padding:12px 16px 12px 22px}
+.view-bar strong{font-size:20px}
+.view-bar span{color:#b9e7ff;font-size:15px;margin-left:14px}
+.view-actions button{border-radius:9px;min-width:42px;height:42px;color:white;background:#ffffff12;border:1px solid var(--line);font:600 15px "Segoe UI","Microsoft YaHei",sans-serif;display:grid;place-items:center}
+.view-actions button:hover:enabled{background:#4671b9}
+.view-actions button:disabled{opacity:.4;cursor:default}
+#zoom-fit{width:64px}
+#exit-viewer{margin-left:10px}
+.zoom-port{background:#102756;color-scheme:light;position:relative;min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain}
+.zoom-port:focus-visible{outline:3px solid #468efb;outline-offset:-3px}
+.zoom-port img{display:block;flex:none;align-self:flex-start;margin:auto;user-select:none;cursor:zoom-in}
+.zoom-port.zoomed img{cursor:grab}
+.zoom-port.zoomed img:active{cursor:grabbing}
+@media(max-width:760px){
+ .figure-example{grid-template-columns:1fr;gap:14px}
+ .paper-preview{padding:4px;border-radius:8px}
+ .paper-panel figcaption{font-size:16px}
+ .has-figure .dialog-top:before{inset:-18px -16px -6px}
+ dialog.has-figure{padding:18px 16px}
+ #viewer{height:min(92dvh,120vw + 104px);border-radius:13px}
+ .view-bar{flex-direction:column;gap:5px;padding:8px 8px 12px}
+ .view-bar strong{font-size:17px}
+ .view-bar span{font-size:13px;margin-left:8px}
+ .view-actions{gap:8px}
+ .prompt p,code{overflow-wrap:anywhere}
+ .prompt>div{gap:6px}.prompt>div b{font-size:16px}.prompt .copy{flex:none}
+}
+@media(max-width:365px){.prompt>div{flex-wrap:wrap}.prompt .copy{font-size:14px}.prompt{padding:14px}}

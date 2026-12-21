@@ -3,9 +3,83 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const details=$('#details');
 const works={
  phox:['第一作者 · A 类国际会议 Oral','PHOXRefiner','2025.09 – 2026.05','实验标签稀缺，直接生成完整分子又容易改变重要的核心骨架。如何保留原有结构，同时找出更有价值的配体？','我把任务限定为在反应条件和参考骨架约束下编辑 R 位点片段。生成候选后，用双编码打分器给出反馈，再将筛选结果用于下一轮迭代。','Top-1 推荐得分达到 0.9682，Top-10 得分从最强基线的 0.4679 提升至 0.9437。'],
- retro:['第二作者 · SCI Q1 已发表','RetroMPA','2024.10 – 2025.07','已有模型更多依赖反应数据中的统计规律。怎样在保留原有模型结构的同时，让预测利用化学知识？','我参与设计多模态增强框架。先让模型学习分子结构与化学描述之间的联系，再通过分子解码器和近邻检索把预测结果映射回真实分子。','在 USPTO 数据集上适配 8 个逆合成模型，Top-1 准确率平均提高 2.95 个百分点。团队还进行了 3 条新反应路径的湿实验验证。'],
+ retro:['第二作者 · SCI Q1 已发表','RetroMPA','2024.10 – 2025.07','已有模型更多依赖反应数据中的统计规律。怎样在保留原有模型结构的同时，让预测利用化学知识？','我参与设计多模态增强框架。先让模型学习分子结构与化学描述之间的联系，再通过分子解码器和近邻检索把预测结果映射回真实分子。','在 USPTO-50K 上，8 个模型的 Top-1 准确率平均提升 5.50 个百分点。在 USPTO-Full 上，2 个模型平均提升 2.03 个百分点。团队还通过湿实验验证了 3 种反应中的新底物组合。'],
  edit:['科技部 2030 人工智能重大项目','化学大模型知识编辑','2024.10 – 2025.10','模型里的化学知识会过时，全量重训成本又很高。如何只更新需要改变的知识，并尽可能保留已有能力？','在与浙江大学、百度的联合课题中，我构建知识编辑数据集，用因果追踪定位目标 MLP 层，进行局部权重更新，再评估编辑后的模型在下游任务中的表现。','知识编辑稳定性从 66.93% 提升到 98.88%。项目阶段成果通过科技部中期检查。']
 };
+const figures={
+ phox:{src:'phoxrefiner.png',source:'论文图 1',alt:'PHOXRefiner 的片段生成、双编码器打分和筛选反馈闭环',caption:'左侧只替换指定位置的片段，保留核心骨架。右上方的双编码器给候选配体打分，右下方的筛选模块兼顾得分与结构多样性，为下一轮训练挑选样本。'},
+ retro:{src:'retrompa.png',source:'论文图 2',alt:'RetroMPA 的多模态预训练、反应物预测与近邻检索三个阶段',caption:'从上往下看，Mol-Former 先把分子结构和化学描述对齐。解码器根据产物和已有反应物预测下一个反应物的向量，再从分子库里找出最接近的分子。'},
+ edit:{src:'knowledge-edit.png',source:'项目示意图',alt:'化学大模型知识编辑的两阶段更新与合并流程',caption:'左边的红色标记是模型原先的错误预测。先更新与这条知识有关的参数，再把改动合并到模型中。右侧的绿色标记表示更新后的答案与目标一致。'}
+};
+const viewer=$('#viewer'),port=$('.zoom-port'),full=$('#full-figure');
+let zoomLevel=1,pan=null;
+function applyZoom(level,x=port.clientWidth/2,y=port.clientHeight/2){
+ const relX=(port.scrollLeft+x-full.offsetLeft)/Math.max(full.offsetWidth,1);
+ const relY=(port.scrollTop+y-full.offsetTop)/Math.max(full.offsetHeight,1);
+ zoomLevel=Math.min(6,Math.max(1,level));
+ const ratio=full.naturalWidth/full.naturalHeight;
+ full.style.width=Math.floor(Math.min(port.clientWidth,port.clientHeight*ratio)*zoomLevel)+'px';
+ port.scrollLeft=full.offsetLeft+relX*full.offsetWidth-x;
+ port.scrollTop=full.offsetTop+relY*full.offsetHeight-y;
+ $('#zoom-out').disabled=zoomLevel===1;
+ $('#zoom-in').disabled=zoomLevel===6;
+ $('#zoom-fit').textContent=zoomLevel===1?'全图':Math.round(zoomLevel*100)+'%';
+ port.classList.toggle('zoomed',zoomLevel>1);
+}
+function showFigure(key){
+ const f=figures[key];
+ $('#viewer-title').textContent=works[key][1];
+ $('#viewer-source').textContent=f.source;
+ full.alt=f.alt;
+ full.onload=()=>{if(viewer.open)applyZoom(1)};
+ full.src=f.src;
+ viewer.showModal();
+ if(full.complete&&full.naturalWidth)applyZoom(1);
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-zoom]');
+ if(button)showFigure(button.dataset.zoom);
+});
+$('#exit-viewer').onclick=()=>viewer.close();
+$('#zoom-in').onclick=()=>applyZoom(zoomLevel*1.5);
+$('#zoom-out').onclick=()=>applyZoom(zoomLevel/1.5);
+$('#zoom-fit').onclick=()=>applyZoom(1);
+viewer.addEventListener('keydown',e=>{
+ if(['+','=','-','0'].includes(e.key)&&!e.ctrlKey&&!e.metaKey){
+  e.preventDefault();applyZoom(e.key==='0'?1:zoomLevel*(e.key==='-'?1/1.5:1.5));
+ }
+});
+viewer.addEventListener('click',e=>{
+ const rect=viewer.getBoundingClientRect();
+ if(e.target===viewer&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))viewer.close();
+});
+port.addEventListener('dblclick',e=>{
+ const rect=port.getBoundingClientRect();
+ applyZoom(zoomLevel===1?2.5:1,e.clientX-rect.left,e.clientY-rect.top);
+});
+port.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||e.button!==0||zoomLevel===1||e.target!==full)return;
+ port.setPointerCapture(e.pointerId);
+ pan={x:port.scrollLeft+e.clientX,y:port.scrollTop+e.clientY};
+});
+port.addEventListener('pointermove',e=>{
+ if(!pan||!port.hasPointerCapture(e.pointerId))return;
+ port.scrollLeft=pan.x-e.clientX;port.scrollTop=pan.y-e.clientY;
+});
+port.onlostpointercapture=()=>pan=null;
+new ResizeObserver(()=>{if(viewer.open&&full.naturalWidth)applyZoom(zoomLevel)}).observe(port);
+function putFigure(img,key){
+ img.alt=figures[key].alt;
+ img.src=figures[key].src;
+}
+putFigure($('#figure-lesson img'),'phox');
+function insertFigure(key){
+ const f=figures[key],panel=document.createElement('figure');
+ panel.className='paper-panel';
+ panel.innerHTML='<button class="paper-preview" data-zoom="'+key+'" aria-label="放大'+works[key][1]+'框架图"><img alt=""></button><figcaption><div><b>'+f.source+'</b><button class="textbtn" data-zoom="'+key+'">'+icon('enlarge')+'放大查看</button></div>'+f.caption+'</figcaption>';
+ putFigure(panel.querySelector('img'),key);
+ $('#detail-content time').after(panel);
+}
 const prs=[['16110','修复张量并行下的 MXFP4 scale 分片与加载问题'],['14607','排查 Gemma 4 MoE 量化和融合算子的兼容问题'],['15806','对齐量化配置与初始化逻辑']];
 function showDetail(key){
  let html;
@@ -18,6 +92,8 @@ function showDetail(key){
   html='<h2 id="detail-title">'+name+'</h2><time>'+dates+'</time><h3>研究问题</h3><p>'+why+'</p><h3>我的工作</h3><p>'+how+'</p><h3>研究结果</h3><p class="result">'+outcome+'</p>';
  }
  $('#detail-content').innerHTML=html;
+ details.classList.toggle('has-figure',!!figures[key]);
+ if(figures[key])insertFigure(key);
  details.showModal();details.scrollTop=0;
 }
 $$('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail));
@@ -42,7 +118,7 @@ function mark(){
 function route(){
  let tutorial=location.hash==='#tutorial';
  let changed=$('#guide').hidden===tutorial;
- menu(false);if(details.open)details.close();
+ menu(false);if(viewer.open)viewer.close();if(details.open)details.close();
  $('#guide').hidden=!tutorial;$('#portfolio').hidden=tutorial;
  document.body.classList.toggle('guide-mode',tutorial);
  document.title=tutorial?'用豆包制作个人简历网站 · 实操教程':'余志椋 · AI Infra 算法工程师';
@@ -56,9 +132,20 @@ const variations=[
  '面向产品运营岗，突出用户问题、我的决策、具体行动和能核对的转化数据。采用白底、墨绿标题与清晰的时间线。',
  '面向创意设计岗，按项目展示设计目标、思路和成果。采用留白充足的画廊排版和低饱和色彩。把重点作品做成可点开的图文案例。'
 ];
+const examples=[
+ ['PHOXRefiner','phoxrefiner.png','框架图','筛选结果如何用于下一轮训练'],
+ ['活动报名页改版','signup.png','流程图','报名路径里具体改了哪一步'],
+ ['品牌视觉设计','brand.png','作品对比图','初稿到终稿最重要的变化']
+];
+function setFigurePrompt(i){
+ const [name,file,kind,point]=examples[i];
+ $('#pair-help').textContent='把'+kind+'上传到刚才的工作任务里。下面以「'+name+'」为例，替换成你的项目名和图片文件名就能用。';
+ $('#prompt3').textContent='请把 '+file+' 配给「'+name+'」项目。卡片上展示完整缩略图，点开详情后显示高清'+kind+'。用一两句话说明'+point+'。\n使用相对路径，图片与 index.html 同目录。图片保持原比例，配上中文替代文字。点击图片可以放大、缩小、拖动，手机上也能看清。关闭大图后回到原来的阅读位置。返回更新后的完整 index.html。';
+}
 function setDirection(i){
+ setFigurePrompt(i);
  $$('.choices button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
- $('#prompt1').textContent='请把我提供的简历做成一份可在浏览器直接打开的中文个人网站。'+variations[i]+'\n首屏放姓名、求职方向和两行简介。按经历、项目、教育与荣誉分区，项目可点击查看详情。添加导出 PDF 按钮。\n把样式、脚本和 SVG 图形放进一个 index.html，电脑和手机都能直接打开。';
+ $('#prompt1').textContent='请把我提供的简历做成一份可在浏览器直接打开的中文个人网站。'+variations[i]+'\n首屏放姓名、求职方向和两行简介。按经历、项目、教育与荣誉分区，项目可点击查看详情。用同目录的 resume.pdf 做「下载简历」按钮。\n把样式、脚本和 SVG 图形放进一个 index.html，电脑和手机都能直接打开。';
 }
 $$('.choices button').forEach((b,i)=>b.onclick=()=>setDirection(i));setDirection(0);
 let timer;function showTip(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -71,7 +158,7 @@ $$('.copy').forEach(b=>b.onclick=async()=>{
 });
 $('#export-prompts').onclick=()=>{
  const title=$('.choices [aria-pressed="true"]').textContent+' · 个人网站提示词';
- const data=title+'\n\n一、生成网站\n'+$('#prompt1').textContent+'\n\n二、优化项目和动效\n'+$('#prompt2').textContent;
+ const data=title+'\n\n一、生成网站\n'+$('#prompt1').textContent+'\n\n二、优化项目和动效\n'+$('#prompt2').textContent+'\n\n三、加入项目配图\n'+$('#pair-help').textContent+'\n'+$('#prompt3').textContent+'\n\n四、发布\n把 index.html、resume.pdf 和图片一起上传到 GitHub 仓库根目录，启用 GitHub Pages。';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}));a.download=title+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 };
 function diagram(target,html){
@@ -99,6 +186,12 @@ for(let j=0;j<22;j++){
  wave+='<polyline points="'+pts.join(' ')+'" stroke="#a8a1ff" stroke-width="1.12" opacity="'+(.85-.027*j)+'"/>';
 }
 diagram('#wave',wave);
+for(const card of $$('.work[data-detail]')){
+ const img=new Image();
+ img.loading='lazy';img.decoding='async';img.setAttribute('aria-hidden','true');
+ putFigure(img,card.dataset.detail);
+ card.querySelector('.diagram').append(img);
+}
 
 // Keep the accelerator artwork and the circuit overlay in the same coordinate system.
 const canvas=$('#spark'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
