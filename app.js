@@ -52,7 +52,7 @@ function route(){
 }
 addEventListener('hashchange',route);addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);route();
 const variations=[
- '面向技术研发岗，突出技术难点、我的实现和可复核的性能结果。首屏左边放介绍，右边画一枚带流动光效的蓝色芯片。',
+ '面向技术研发岗，突出技术难点、我的实现和可复核的性能结果。首屏左侧放简介，右侧画一枚蓝色芯片。背景用蓝紫渐变和缓慢流动的青色光带，随鼠标轻轻移动。',
  '面向产品运营岗，突出用户问题、我的决策、具体行动和能核对的转化数据。采用白底、墨绿标题与清晰的时间线。',
  '面向创意设计岗，按项目展示设计目标、思路和成果。采用留白充足的画廊排版和低饱和色彩。把重点作品做成可点开的图文案例。'
 ];
@@ -250,3 +250,117 @@ $$('#flow path').filter((e,i)=>i%5===1).forEach((el,i)=>{
 $$('.choices button').forEach(el=>el.addEventListener('click',()=>{
  const p=$('#prompt1');p.classList.remove('changed');void p.offsetWidth;p.classList.add('changed')
 }));
+// One lightweight field for the entire page. Pre-render the soft lights once;
+// only the curves and their positions change on each animation frame.
+function mountSky(){
+ const sky=$('.sky'),surface=$('#aurora'),g=surface.getContext('2d');
+ if(!g)return;
+ let w=0,h=0,ratio=1,clock=0,prev=0,raf=0,x=.54,y=.49,tx=x,ty=y,scroll=0;
+ function haze(hue){
+  const tile=document.createElement('canvas');tile.width=tile.height=384;
+  const pen=tile.getContext('2d'),grad=pen.createRadialGradient(192,192,0,192,192,192);
+  for(const [p,a] of [[0,1],[.22,.78],[.52,.33],[.74,.10],[1,0]])grad.addColorStop(p,'rgba('+hue+','+a+')');
+  pen.fillStyle=grad;pen.fillRect(0,0,384,384);return tile;
+ }
+ const sea=haze('12,189,246'),violet=haze('128,71,255'),skyBlue=haze('50,108,255'),ice=haze('85,253,250');
+ function spot(tile,cx,cy,rx,ry,strength){
+  g.globalAlpha=strength;g.drawImage(tile,(cx-rx)*w,(cy-ry)*h,2*rx*w,2*ry*h)
+ }
+ const stars=Array.from({length:156},(_,i)=>({
+  x:((i*193.43+Math.cos(i)*347+420)%997)/997,y:((i*76.124+Math.sin(i)*417+473)%769)/769,
+  r:i%14===0?1.65:i%5===0?1.18:.68,phase:i*3.431
+ }));
+ function silk(id,t,u,v){
+  const slim=w<800,step=slim?23:34;
+  const weight=(slim?.78:1)*(1-scroll*.59);
+  const grad=g.createLinearGradient(0,0,w,0);
+  const colors=id===0?['#74e9ff','#6fcaff','#52d9ff','#9873ff','#b88dff']:
+    id===1?['#6dffff','#3fc1ff','#6c9cff','#a882ff','#efabff']:['#589cff','#7191ff','#62f9ff','#47e6ff','#e89bff'];
+  colors.forEach((col,i)=>grad.addColorStop(i/4,col));
+  const a=Math.sin(t*.64+id),b=Math.sin(t*.41+id*1.67),c=Math.sin(t*.52+id*.75);
+  const left=slim?.61:.53;
+  function path(q){
+   g.beginPath();
+   if(id===0){
+    g.moveTo(-.12*w,h*(.27+a*.053+q*.11+v));
+    g.bezierCurveTo((.13+u)*w,(q*.18-.11+c*.085)*h,(.32+u)*w,(.30-q*.22+a*.062)*h,.66*w,(-.14+b*.12+q*.2)*h);
+    g.bezierCurveTo(.82*w,-.30*h,.92*w,(.34+c*.1)*h,1.13*w,(.18+q*.19)*h)
+   }else if(id===1){
+    g.moveTo(-.13*w,h*(left-.2+q*.19+a*.09+v));
+    const mid=.607+b*.068+v+q*.015,slope=.074+c*.055+q*.14;
+    g.bezierCurveTo((.12+u)*w,(left+.37+b*.05-q*.06)*h,.36*w,(mid+slope)*h,.62*w,mid*h);
+    g.bezierCurveTo(.802*w,(mid-slope*.7)*h,.95*w,(.73+a*.07+q*.13)*h,1.13*w,(1.03+b*.12-q*.28)*h)
+   }else{
+    g.moveTo(-.06*w,(1.14+q*.3)*h);
+    const mid=.59+b*.065+q*.05+v,slope=.104-c*.08+q*.1;
+    g.bezierCurveTo(.31*w,(.94+b*.053-q*.23)*h,.44*w,(mid+slope)*h,.66*w,mid*h);
+    g.bezierCurveTo(.88*w,(mid-slope)*h,(.94+u)*w,(.1+b*.11+q*.24)*h,1.09*w,(.24+q*.19+a*.10)*h)
+   }
+  }
+  g.strokeStyle=grad;
+  // Fine filaments converge on a bright ridge, then fade into the sky.
+  for(let n=0;n<step;n++){
+   const q=n/(step-1),bend=q*q*.84+q*.16;
+   path(bend);
+   if(!n){
+    for(const [size,strength] of [[50,.016],[30,.028],[14,.046],[6,.065]]){
+     g.lineWidth=size;g.globalAlpha=strength*weight;g.stroke()
+    }
+   }
+   g.globalAlpha=(.037+.21*(1-q)**2)*(id===0?.65:.96)*weight;
+   g.lineWidth=n===0?1.4:Math.max(.48,1.0-q*.46);
+   g.stroke()
+  }
+ }
+ function render(){
+  const t=clock/1000,slim=w<800;
+  const u=(x-.5)*.095,v=(y-.5)*.064-scroll*.015;
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);
+  g.globalCompositeOperation='lighter';
+  spot(sea,.1+.11*Math.sin(t*.30)+u,-.03+.086*Math.cos(t*.42),.44,.43,.38);
+  spot(skyBlue,.5+.24*Math.sin(t*.27),.36+v,.50,.62,.26);
+  spot(violet,.87+.16*Math.cos(t*.38)+u,.12+.11*Math.sin(t*.27),.43,.56,.55);
+  spot(ice,.06+.14*Math.cos(t*.34),.80+.1*Math.sin(t*.43)+v,.53,.27,.23);
+  spot(violet,.58+.17*Math.sin(t*.35),.97+.09*Math.cos(t*.4),.39,.4,.46);
+  spot(sea,.95,.54+Math.cos(t*.4)*.16,.26,.44,.32);
+  spot(skyBlue,x,y,slim?.58:.26,.33,.14);
+  silk(0,t,u,v);silk(1,t,u,v);silk(2,t,u,v);
+  for(let i=0;i<(slim?67:stars.length);i++){
+   const star=stars[i],f=.5+.5*Math.sin(t*(.55+i%3*.17)+star.phase);
+   const sx=((star.x+.006*Math.cos(t*.22+star.phase)+u*.25+1)%1)*w,
+    sy=((star.y-t*.003*(1+i%3*.35)+v*.6-scroll*.017+2)%1+1)%1*h;
+   if(i%5===0){g.globalAlpha=.28*f;g.drawImage(ice,sx-5,sy-5,10,10)}
+   g.globalAlpha=(.13+f*.61)*(slim?.74:1);g.fillStyle=i%3?'#9ddaff':'#ffffff';
+   g.beginPath();g.arc(sx,sy,star.r*(.7+.3*f),0,Math.PI*2);g.fill()
+  }
+  g.globalAlpha=1;
+ }
+ function resize(){
+  w=sky.clientWidth;h=sky.clientHeight;
+  ratio=Math.min(window.devicePixelRatio||1,1.6,Math.sqrt(1850000/Math.max(1,w*h)));
+  surface.width=Math.round(w*ratio);surface.height=Math.round(h*ratio);
+  g.setTransform(ratio,0,0,ratio,0,0);render();
+ }
+ function animate(time){
+  raf=0;
+  if(paused||motion.matches||document.hidden){prev=0;return}
+  if(time-prev>=1000/24){
+   clock+=Math.min(80,time-prev);prev=time;
+   x+=(tx-x)*.075;y+=(ty-y)*.075;
+   render();
+  }
+  raf=requestAnimationFrame(animate)
+ }
+ function wake(){if(!raf&&!paused&&!motion.matches&&!document.hidden)raf=requestAnimationFrame(animate)}
+ function scrollSky(){
+  scroll=Math.min(1,scrollY/Math.max(1,innerHeight*.6));
+  sky.style.setProperty('--wash',String(scroll*.93));
+ }
+ window.addEventListener('pointermove',e=>{if(!paused&&!motion.matches){tx=e.clientX/w;ty=e.clientY/h}},{passive:true});
+ window.addEventListener('scroll',scrollSky,{passive:true});
+ switcher.addEventListener('click',wake);
+ motion.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);
+ new ResizeObserver(resize).observe(sky);
+ scrollSky();resize();wake()
+}
+mountSky();
