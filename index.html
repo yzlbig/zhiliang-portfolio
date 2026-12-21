@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余志椋 · AI Infra 算法工程师</title>
+<meta name="description" content="余志椋，武汉大学计算机科学与技术硕士在读。大模型推理优化、开源贡献与科研项目。">
+<meta name="theme-color" content="#050a13">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 1L20 13L37 1V11L24 20V34L16 39V20L3 11Z' fill='%2357baff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="brandcolor" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#91e9ff"/><stop offset=".54" stop-color="#499aff"/><stop offset="1" stop-color="#3768ff"/></linearGradient>
+ <symbol id="logo" viewBox="0 0 40 40"><path fill="url(#brandcolor)" stroke="none" d="M2 1 20 12.8 38 1v10.2L24.4 20v13.8l-8.8 5.5V20L2 11.2Z"/><path d="m20 12.8 18-11.8v10.2L24.4 20Z" fill="#94deff" stroke="none"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></symbol>
+ <symbol id="grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5M22 9v7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="pr" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 7.4v9.2m12 0V9q0-4-4-4h-2m3-3-3 3 3 3"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .9C5.8.9.8 5.9.8 12.1a11.2 11.2 0 0 0 7.7 10.6c.56.1.76-.24.76-.54v-2.13c-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.26-1.64-1.26-1.64-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1 1.73 2.63 1.23 3.27.94.11-.73.4-1.23.72-1.51-2.51-.29-5.14-1.26-5.14-5.56 0-1.23.44-2.24 1.16-3.03-.11-.29-.5-1.44.11-2.99 0 0 .94-.31 3.08 1.15a10.65 10.65 0 0 1 5.6 0c2.14-1.46 3.07-1.15 3.07-1.15.62 1.55.23 2.7.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.31-2.64 5.26-5.15 5.54.41.36.76 1.05.76 2.12v3.1c0 .31.2.66.78.55A11.2 11.2 0 0 0 23.2 12.1C23.2 5.9 18.2.9 12 .9Z"/></symbol>
+ <symbol id="gauge" viewBox="0 0 24 24"><path d="M3.6 19a10 10 0 1 1 16.8 0Zm8.4-5 5-6m-5-4v1M4 13h1m15 0h-1M6 7l1 1"/><circle cx="12" cy="14" r="1.25"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+ <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M8 14 6 22l6-3 6 3-2-8"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#about">跳至个人简介</a>
+<header id="header">
+ <div class="reading-progress" aria-hidden="true"></div>
+ <div class="wrap bar">
+  <a class="brand" href="#about" aria-label="余志椋的主页"><svg class="logo"><use href="#logo"/></svg>Zhiliang Yu</a>
+  <nav aria-label="简历导航" id="nav"><a href="#about" aria-current="location">个人简介</a><a href="#experience">实习经历</a><a href="#research">科研项目</a><a href="#education">教育与荣誉</a></nav>
+  <a class="button guide-link" href="#tutorial"><svg><use href="#book"/></svg>豆包制作教程</a>
+  <button type="button" id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main id="portfolio">
+<section id="about" class="hero">
+ <div class="wrap stage">
+  <div class="art" aria-hidden="true"><img src="accelerator.png" alt="" fetchpriority="high" width="1672" height="941"><canvas id="spark"></canvas></div>
+  <button class="motion-control" aria-label="暂停动效" title="暂停动效" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+  <div class="intro">
+   <div class="kicker"><svg><use href="#grad"/></svg>武汉大学<span> / </span>计算机科学与技术硕士在读</div>
+   <h1>余志椋<span>.</span></h1>
+   <h2>AI Infra 算法工程师</h2>
+   <p>我在头部科技公司做大模型推理优化，<br class="desktop-br">专注低比特量化、投机解码与多卡并行。</p>
+   <div class="actions"><a class="button primary" href="resume.pdf" download="余志椋-AI-Infra-简历.pdf"><svg><use href="#download"/></svg>下载简历</a><button class="button" data-detail="open"><svg><use href="#github"/></svg>开源贡献</button></div>
+  </div>
+ </div>
+ <dl class="wrap metrics">
+  <div><dt><svg><use href="#gauge"/></svg>关键场景吞吐 / H20</dt><dd>≈ 2<span>×</span></dd></div>
+  <div><dt><svg><use href="#pr"/></svg>推理框架开源 PR</dt><dd>3<small>项</small></dd></div>
+  <div><dt><svg><use href="#paper"/></svg>录用及发表论文</dt><dd>2<small>篇</small></dd></div>
+  <div><dt><svg><use href="#grad"/></svg>本科专业排名</dt><dd>2 <em>/ 567</em></dd></div>
+ </dl>
+</section>
+<section class="wrap block" id="experience">
+ <div class="section-title"><h2>实习经历</h2><span>Experience</span></div>
+ <article class="job">
+  <div><time>2026.07 – 至今</time><h3>头部科技公司</h3><p class="minor">AI 计算团队</p></div>
+  <div class="job-main"><h4>AI Infra 算法实习生<span class="honor"><svg><use href="#award"/></svg>优秀实习生</span></h4>
+   <p>在 NPU 上为 Gemma 4 的 26B MoE 和 31B Dense 两款模型适配混合量化。量化精度误差控制在 1% 以内，关键场景吞吐量约为 H20 的 2 倍。</p>
+   <details><summary>工程细节<svg><use href="#plus"/></svg></summary>
+    <ul><li><b>量化部署</b>配置 MXFP8 / MXFP4 混合量化，验证权重转换后的精度与加载结果。</li><li><b>边界修复</b>处理张量并行切分跨过量化分组边界时的索引错位。用全局偏移定位 scale 起点，补齐不同并行度下的 CPU 测试。</li><li><b>推理评测</b>部署多 Token 预测，比较不同负载的接受率、单 Token 时延和吞吐量。用 1 至 512 并发压测定位通信瓶颈。</li></ul>
+    <button class="textbtn" data-detail="open"><svg><use href="#github"/></svg>查看 3 项开源贡献</button>
+   </details>
+  </div>
+ </article>
+ <article class="job">
+  <div><time>2023.06 – 2023.09</time><h3>中软国际</h3><p class="minor">AI 应用开发</p></div>
+  <div class="job-main"><h4>后端开发实习生<span class="honor"><svg><use href="#award"/></svg>优秀实习生</span></h4>
+   <p>用 Spring Boot 和 Vue 开发实验室器材管理系统。结合 GPT-4、LangChain 与 FAISS 搭建设备知识库，让使用者可以直接提问查询设备信息。</p>
+   <details><summary>工程细节<svg><use href="#plus"/></svg></summary><p>负责后端开发并参与前端联调，接入智能问答功能，完成支付宝沙箱支付流程。</p></details>
+  </div>
+ </article>
+</section>
+<section class="wrap block" id="research">
+ <div class="section-title"><h2>科研项目</h2><span>Research</span></div>
+ <div class="work-grid">
+  <button class="work" data-detail="phox"><span class="diagram" id="mol"></span><span class="work-body"><span class="tag">第一作者 · A 类国际会议 Oral</span><strong>PHOXRefiner</strong><span class="blurb">固定分子骨架，只修改局部片段，提高候选配体的推荐质量。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
+  <button class="work" data-detail="retro"><span class="diagram" id="flow"></span><span class="work-body"><span class="tag">第二作者 · SCI Q1 已发表</span><strong>RetroMPA</strong><span class="blurb">让逆合成模型同时利用分子结构与化学文本，改善反应物预测。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
+  <button class="work" data-detail="edit"><span class="diagram" id="wave"></span><span class="work-body"><span class="tag">科技部 2030 人工智能重大项目</span><strong>化学大模型知识编辑</strong><span class="blurb">定位承载特定知识的参数，让模型通过局部更新学习新知识。</span><span class="explore">查看研究<svg><use href="#plus"/></svg></span></span></button>
+ </div>
+</section>
+<section class="wrap block" id="education">
+ <div class="section-title"><h2>教育与荣誉</h2><span>Education &amp; awards</span></div>
+ <div class="schools">
+  <article><time>2024.09 – 至今</time><h3>武汉大学</h3><p>计算机科学与技术 · 学术型硕士（推免）</p><div class="academic"><span>均分 <b>92.97</b> / 100</span><span>专业排名 <b>9</b> / 206</span></div><p class="honors">优秀学业奖学金、第二届全国大学生职业规划大赛铜奖</p></article>
+  <article><time>2020.09 – 2024.06</time><h3>武汉理工大学</h3><p>计算机科学与技术 · 本科</p><div class="academic"><span>均分 <b>94.04</b> / 100</span><span>专业排名 <b>2</b> / 567</span></div><p class="honors">国家奖学金、国家励志奖学金、三好学生标兵、优秀毕业生</p></article>
+ </div>
+ <details class="other"><summary>竞赛与校园经历<svg><use href="#plus"/></svg></summary>
+  <ul><li><b>全国大学生数学竞赛</b>国家级一等奖。</li><li><b>中国大学生服务外包创新创业大赛</b>企业命题类三等奖。虚拟试衣项目将模型规模压缩 72%，使用 ONNX Runtime 和 C++ 多线程部署。</li><li><b>美国大学生数学建模竞赛</b>二等奖。用 R-ELM 预测 Wordle 通关次数分布，与真实分布的余弦相似度为 0.9543。</li><li><b>校园经历</b>曾任年级长、班长和社团会长，本科毕业时作为本硕毕业生代表发言。</li></ul>
+ </details>
+ <details class="other"><summary>专业技能与语言<svg><use href="#plus"/></svg></summary><ul><li><b>推理与后训练</b>vLLM、KV Cache、PD 分离、SFT、DPO、GRPO。</li><li><b>工程与评测</b>Python、PyTorch、Linux、Git、SQL、AISBench、EvalScope、PyTorch Profiler。</li><li><b>英语</b>CET-4 641 分，CET-6 608 分，全国大学生英语竞赛一等奖。</li></ul></details>
+</section>
+<footer class="wrap"><a class="brand" href="#about"><svg class="logo"><use href="#logo"/></svg>Zhiliang Yu</a><a class="textbtn" href="#tutorial"><svg><use href="#book"/></svg>用豆包做一份自己的简历网站</a></footer>
+</main>
+<main id="guide" hidden>
+ <div class="wrap guide-head"><div class="art"><img src="accelerator.png" alt=""></div>
+ <div><span class="guide-tag">豆包电脑端 · 工作</span><h1 tabindex="-1">把一份简历<br>做成个人网站<span>.</span></h1><p>从一份简历开始，让项目能点开、成果看得见。</p>
+ <div class="actions"><a class="button primary" href="guide.pdf" download="用豆包制作个人简历网站.pdf"><svg><use href="#download"/></svg>下载教程 PDF</a><a class="button" href="#about">返回简历</a></div></div></div>
+ <div class="wrap lesson">
+  <article><h2>先选一个求职方向</h2><p>打开豆包电脑端，选「工作」，上传适合公开展示的简历。选好方向，复制下方提示词。</p>
+   <div class="choices" aria-label="求职方向" role="group"><button aria-pressed="true">技术研发</button><button aria-pressed="false">产品运营</button><button aria-pressed="false">创意设计</button></div>
+   <div class="prompt"><div><b>生成网站</b><button class="copy" data-copy="prompt1"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt1"></p></div>
+  </article>
+  <article><h2>把项目写得更具体</h2><p>把「参与模型优化」写成「我改了什么，在哪种场景下，带来了多大变化」。</p>
+   <div class="prompt"><div><b>优化项目和动效</b><button class="copy" data-copy="prompt2"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt2">请把最能代表我能力的项目放在前面，按「问题、我的做法、实际结果」组织详情。正文用 18 像素以上的字号，重点数据随滚动依次出现，项目卡片悬停时亮起，点击展开细节。手机端改成单列。返回完整的 index.html。</p></div>
+  </article>
+  <article><h2>打开你的个人主页</h2><p>如果拿到网页文件，保存后双击打开。如果拿到代码，把从 &lt;!doctype html&gt; 到 &lt;/html&gt; 的内容复制进记事本，另存为 <code>index.html</code>，文件类型选「所有文件」，编码选 UTF-8。</p>
+   <p>在浏览器里打开网页，试着点开一个项目。想发给朋友？把文件放进 GitHub 仓库，启用 <a class="doclink" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Pages</a>，就有了能直接分享的网址。</p>
+   <div class="actions"><button class="button primary" id="export-prompts"><svg><use href="#download"/></svg>保存我的提示词</button><a href="#about" class="button">看示例网站</a></div>
+  </article>
+ </div>
+</main>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-type"></span><button aria-label="关闭详情" id="close"><svg><use href="#closeIcon"/></svg></button></div><div id="detail-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

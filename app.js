@@ -1,0 +1,252 @@
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const details=$('#details');
+const works={
+ phox:['第一作者 · A 类国际会议 Oral','PHOXRefiner','2025.09 – 2026.05','实验标签稀缺，直接生成完整分子又容易改变重要的核心骨架。如何保留原有结构，同时找出更有价值的配体？','我把任务限定为在反应条件和参考骨架约束下编辑 R 位点片段。生成候选后，用双编码打分器给出反馈，再将筛选结果用于下一轮迭代。','Top-1 推荐得分达到 0.9682，Top-10 得分从最强基线的 0.4679 提升至 0.9437。'],
+ retro:['第二作者 · SCI Q1 已发表','RetroMPA','2024.10 – 2025.07','已有模型更多依赖反应数据中的统计规律。怎样在保留原有模型结构的同时，让预测利用化学知识？','我参与设计多模态增强框架。先让模型学习分子结构与化学描述之间的联系，再通过分子解码器和近邻检索把预测结果映射回真实分子。','在 USPTO 数据集上适配 8 个逆合成模型，Top-1 准确率平均提高 2.95 个百分点。团队还进行了 3 条新反应路径的湿实验验证。'],
+ edit:['科技部 2030 人工智能重大项目','化学大模型知识编辑','2024.10 – 2025.10','模型里的化学知识会过时，全量重训成本又很高。如何只更新需要改变的知识，并尽可能保留已有能力？','在与浙江大学、百度的联合课题中，我构建知识编辑数据集，用因果追踪定位目标 MLP 层，进行局部权重更新，再评估编辑后的模型在下游任务中的表现。','知识编辑稳定性从 66.93% 提升到 98.88%。项目阶段成果通过科技部中期检查。']
+};
+const prs=[['16110','修复张量并行下的 MXFP4 scale 分片与加载问题'],['14607','排查 Gemma 4 MoE 量化和融合算子的兼容问题'],['15806','对齐量化配置与初始化逻辑']];
+function showDetail(key){
+ let html;
+ if(key==='open'){
+  $('#detail-type').textContent='GitHub · 开源贡献';
+  html='<h2 id="detail-title">推理框架开源贡献</h2><p>我在适配 Gemma 4 时提交的 3 个 Pull Request。</p>'+prs.map(([num,desc])=>'<a class="pr-link" href="https://github.com/vllm-project/vllm-ascend/pull/'+num+'" target="_blank" rel="noopener noreferrer">'+icon('pr')+'<span><b>#'+num+'</b>'+desc+'</span></a>').join('');
+ }else{
+  const [type,name,dates,why,how,outcome]=works[key];
+  $('#detail-type').textContent=type;
+  html='<h2 id="detail-title">'+name+'</h2><time>'+dates+'</time><h3>研究问题</h3><p>'+why+'</p><h3>我的工作</h3><p>'+how+'</p><h3>研究结果</h3><p class="result">'+outcome+'</p>';
+ }
+ $('#detail-content').innerHTML=html;
+ details.showModal();details.scrollTop=0;
+}
+$$('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail));
+$('#close').onclick=()=>details.close();
+details.addEventListener('click',e=>{if(e.target!==details)return;const b=details.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)details.close()});
+const nav=$('#nav'),burger=$('#hamburger'),links=$$('#nav a'),sections=links.map(a=>$(a.hash));
+function menu(open){
+ nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'关闭导航':'打开导航');burger.innerHTML=icon(open?'closeIcon':'menu');
+}
+burger.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.composedPath().includes(burger)&&nav.classList.contains('open'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);burger.focus()}});
+let prev=-1;
+function mark(){
+ if($('#portfolio').hidden)return;
+ let idx=0;
+ sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.31)idx=i});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)idx=sections.length-1;
+ if(idx===prev)return;
+ links.forEach((l,i)=>i===idx?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'));prev=idx;
+}
+function route(){
+ let tutorial=location.hash==='#tutorial';
+ let changed=$('#guide').hidden===tutorial;
+ menu(false);if(details.open)details.close();
+ $('#guide').hidden=!tutorial;$('#portfolio').hidden=tutorial;
+ document.body.classList.toggle('guide-mode',tutorial);
+ document.title=tutorial?'用豆包制作个人简历网站 · 实操教程':'余志椋 · AI Infra 算法工程师';
+ const link=$('.guide-link');link.href=tutorial?'#about':'#tutorial';link.innerHTML=tutorial?icon('layers')+'返回个人简历':icon('book')+'豆包制作教程';
+ if(changed){window.scrollTo({top:0,behavior:'instant'});if(tutorial)$('#guide h1').focus({preventScroll:true});else{const section=sections.find(s=>s.id===location.hash.slice(1));if(section)section.scrollIntoView({behavior:'instant'})}}
+ mark();
+}
+addEventListener('hashchange',route);addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);route();
+const variations=[
+ '面向技术研发岗，突出技术难点、我的实现和可复核的性能结果。首屏左边放介绍，右边画一枚带流动光效的蓝色芯片。',
+ '面向产品运营岗，突出用户问题、我的决策、具体行动和能核对的转化数据。采用白底、墨绿标题与清晰的时间线。',
+ '面向创意设计岗，按项目展示设计目标、思路和成果。采用留白充足的画廊排版和低饱和色彩。把重点作品做成可点开的图文案例。'
+];
+function setDirection(i){
+ $$('.choices button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ $('#prompt1').textContent='请把我提供的简历做成一份可在浏览器直接打开的中文个人网站。'+variations[i]+'\n首屏放姓名、求职方向和两行简介。按经历、项目、教育与荣誉分区，项目可点击查看详情。添加导出 PDF 按钮。\n把样式、脚本和 SVG 图形放进一个 index.html，电脑和手机都能直接打开。';
+}
+$$('.choices button').forEach((b,i)=>b.onclick=()=>setDirection(i));setDirection(0);
+let timer;function showTip(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2600)}
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const el=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(el.textContent)}
+ catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r);
+  let done=false;try{done=document.execCommand('copy')}catch{}if(!done){showTip('已选中文字，请手动复制');return}sel.removeAllRanges()}
+ showTip('已复制提示词');b.innerHTML=icon('copy')+'已复制';setTimeout(()=>b.innerHTML=icon('copy')+'复制提示词',1800);
+});
+$('#export-prompts').onclick=()=>{
+ const title=$('.choices [aria-pressed="true"]').textContent+' · 个人网站提示词';
+ const data=title+'\n\n一、生成网站\n'+$('#prompt1').textContent+'\n\n二、优化项目和动效\n'+$('#prompt2').textContent;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}));a.download=title+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+function diagram(target,html){
+ $(target).innerHTML='<svg aria-hidden="true" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">'+html+'</svg>'
+}
+let molecule='',flow='',wave='';
+for(let j=0;j<17;j++){
+ for(let k=0;k<8;k++)molecule+='<circle cx="'+(j*26-8)+'" cy="'+(k*26+7)+'" r="1" fill="#46739a" opacity=".35" stroke="none"/>';
+}
+const nodes=[[110,118],[110,76],[147,55],[184,76],[184,118],[147,139],[221,55],[258,76],[258,118],[221,139],[296,55],[333,76],[73,55],[296,16],[73,15],[35,77]];
+for(const [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[3,6],[6,7],[7,8],[8,9],[9,4],[7,10],[10,11],[1,12],[10,13],[12,14],[12,15]]){
+ molecule+='<path stroke="#61b4ff" opacity=".8" stroke-width="2" d="M'+nodes[i].join(' ')+'L'+nodes[j].join(' ')+'"/>';
+}
+nodes.forEach(([x,y],i)=>{let c=[1,3,7,10,6].includes(i)?'#80ebff':'#71a6ff';molecule+='<circle cx="'+x+'" cy="'+y+'" r="10" stroke="none" fill="'+c+'" opacity=".12"/><circle cx="'+x+'" cy="'+y+'" r="4.5" stroke="'+c+'" fill="#132e65"/>'});
+diagram('#mol',molecule);
+for(let i=0;i<23;i++){
+ const y=14+i*6.5;flow+='<path d="M-10 '+y+' C100 '+y+' 110 '+(160-y)+' 190 86S300 '+(2*y-80)+' 410 '+y+'" stroke="'+(i%4===0?'#94ffee':'#25cabe')+'" opacity="'+(.25+.5*Math.sin(Math.PI*i/23))+'" stroke-width="1.1"/>';
+}
+diagram('#flow',flow);
+for(let j=0;j<22;j++){
+ let pts=[];for(let x=0;x<=410;x+=4){
+ const y=100+j*2.7-90*Math.exp(-Math.pow((x-210+j*2)/61,2))+Math.sin(x/30+j*.18)*15;
+ pts.push(x+','+y.toFixed(1))
+ }
+ wave+='<polyline points="'+pts.join(' ')+'" stroke="#a8a1ff" stroke-width="1.12" opacity="'+(.85-.027*j)+'"/>';
+}
+diagram('#wave',wave);
+
+// Keep the accelerator artwork and the circuit overlay in the same coordinate system.
+const canvas=$('#spark'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const art=$('.stage .art'),stage=$('.stage'),switcher=$('.motion-control'),root=document.documentElement;
+const progress=$('.reading-progress');
+let paused=false,seen=false,tick=0,last=0,elapsed=0,boost=-1e5;
+let px=0,py=0,dx=0,dy=0;
+const W=1672,H=941;
+canvas.width=W;canvas.height=H;
+const wires=[
+ [[220,444],[460,556],[559,556],[722,482]],
+ [[315,699],[501,608],[599,608],[760,534]],
+ [[485,766],[649,684],[649,642],[815,562]],
+ [[648,874],[779,810],[779,749],[898,687]],
+ [[729,939],[864,858],[864,799],[985,741]],
+ [[1107,810],[1110,887],[1180,921]],
+ [[1231,741],[1352,801],[1352,872],[1477,935]],
+ [[1290,698],[1458,781],[1458,826],[1659,924]],
+ [[1379,610],[1508,676],[1564,676],[1672,733]],
+ [[1667,578],[1560,526],[1490,526],[1442,500]],
+ [[1672,425],[1603,425],[1519,469]],
+ [[1670,232],[1591,266],[1534,266]],
+ [[1055,559],[1012,540],[631,357],[574,327]],
+ [[1090,570],[1176,529],[1535,340],[1579,316]],
+ [[585,300],[897,170],[1060,105],[1264,187],[1548,301]]
+];
+const routes=wires.map(route=>{
+ let total=0;
+ let pts=route.map(([x,y],i)=>{
+  if(i)total+=Math.hypot(x-route[i-1][0],y-route[i-1][1]);
+  return{x,y,offset:total}
+ });
+ return {pts,total}
+});
+function along(r,at){
+ let i=1;while(i<r.pts.length-1&&r.pts[i].offset<at)i++;
+ const a=r.pts[i-1],b=r.pts[i],u=Math.min(1,Math.max(0,(at-a.offset)/(b.offset-a.offset)));
+ return [a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u];
+}
+const emblem=new Path2D('M942 222 L1080 298 L1219 221 L1219 263 L1109 326 L1109 382 L1054 413 L1054 326 L942 263 Z');
+const cap=new Path2D('M582 298 L1059 104 L1084 107 L1565 303 L1091 545 L1056 540 Z');
+function shine(shape,x,r,w,d){
+ ctx.save();ctx.clip(shape);const g=ctx.createLinearGradient(x,0,x+r,r*.35);
+ g.addColorStop(0,'rgba(133,208,255,0)');g.addColorStop(.45,'rgba(145,210,255,'+w+')');g.addColorStop(.54,'rgba(241,251,255,'+d+')');g.addColorStop(1,'rgba(95,162,255,0)');
+ ctx.fillStyle=g;ctx.fillRect(555,95,1050,460);ctx.restore()
+}
+function draw(ms){
+ const sec=ms/1000;
+ const burst=Math.exp(-Math.max(0,(ms-boost))/840);
+ ctx.clearRect(0,0,W,H);
+ ctx.globalCompositeOperation='lighter';
+ const drift=Math.sin(sec*1.3)*4;
+ dx+=(px-dx)*.07;dy+=(py-dy)*.07;
+ art.style.setProperty('--dx',dx.toFixed(2)+'px');art.style.setProperty('--dy',(dy+drift).toFixed(2)+'px');
+ const flare=ctx.createRadialGradient(1090,637,7,1090,637,318);
+ flare.addColorStop(0,'rgba(38,177,255,'+(.15+.09*Math.sin(sec*2.4)+burst*.33)+')');
+ flare.addColorStop(1,'rgba(2,88,255,0)');ctx.fillStyle=flare;ctx.fillRect(755,318,650,624);
+ const gleam=((sec+1.1)%5.9)*424+32;
+ if(gleam<1640){shine(cap,gleam,320,.09,.16);shine(emblem,gleam+74,165,.42,.96)}
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const [idx,r] of routes.entries()){
+  const phase=(sec/(2.4+idx%4*.56)+idx*.284)%1;
+  const head=phase*(r.total+146),tail=Math.max(0,head-132);
+  if(tail>=r.total)continue;
+  const a=along(r,tail),b=along(r,head);
+  const light=ctx.createLinearGradient(...a,...b);light.addColorStop(0,'#005bff00');light.addColorStop(.72,'#2bafff99');light.addColorStop(1,'#c1faff');
+  ctx.beginPath();ctx.moveTo(...a);for(const p of r.pts)if(p.offset>tail&&p.offset<head)ctx.lineTo(p.x,p.y);
+  ctx.lineTo(...b);ctx.strokeStyle=light;
+  const level=Math.min(1,(r.total-tail)/96,head/68);
+  ctx.globalAlpha=level*.2;ctx.lineWidth=10;ctx.stroke();
+  ctx.globalAlpha=level*(idx<12?.96:.75);ctx.lineWidth=2.7;ctx.stroke();
+  ctx.beginPath();ctx.arc(...b,3.3+burst*2.3,0,2*Math.PI);ctx.fillStyle='#e5ffff';ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ for(let i=0;i<77;i++){
+  const x=393+((i*389)%1257)+Math.sin(sec*.6+i)*9,y=((i*619-sec*(14+i%20))%900+900)%900;
+  if(x>551&&x<1590&&y>105+Math.abs(x-1066)*.39&&y<831-Math.abs(x-1080)*.54)continue;
+  let glow=Math.pow((1+Math.sin(i*316+sec*1.68))/2,2)*.83;
+  ctx.fillStyle='rgba(94,205,255,'+glow+')';ctx.beginPath();ctx.arc(x,y,i%3*.82+.78,0,Math.PI*2);ctx.fill()
+ }
+ if(ms-boost<1500){
+  const f=(ms-boost)/1500;
+  ctx.lineWidth=2;ctx.strokeStyle='rgba(138,218,255,'+(.78*(1-f))+')';
+  ctx.beginPath();ctx.ellipse(1077,547,210+590*f,98+276*f,0,0,Math.PI*2);ctx.stroke();
+  ctx.save();ctx.globalAlpha=burst*.75;ctx.fillStyle='#6ac8ff';ctx.fill(emblem);ctx.restore();
+ }
+}
+function frame(t){
+ if(!seen||paused||motion.matches||document.hidden){tick=0;last=0;return}
+ const dt=last?t-last:32;
+ if(dt>25){last=t;elapsed+=Math.min(dt,62);draw(elapsed)}
+ tick=requestAnimationFrame(frame)
+}
+function start(){if(!tick&&seen&&!paused&&!motion.matches&&!document.hidden)tick=requestAnimationFrame(frame)}
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;start()}).observe(art);
+stage.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||paused||motion.matches)return;
+ const r=art.getBoundingClientRect();
+ px=(.64-(e.clientX-r.x)/r.width)*19;py=(.5-(e.clientY-r.y)/r.height)*17;
+});
+stage.addEventListener('pointerleave',()=>{px=py=0});
+stage.addEventListener('pointerdown',e=>{
+ if(e.target.closest('.intro,button,a')||paused||motion.matches)return;
+ boost=elapsed;
+});
+switcher.onclick=()=>{
+ paused=!paused;
+ root.classList.toggle('paused',paused);switcher.title=paused?'播放动效':'暂停动效';switcher.setAttribute('aria-label',switcher.title);
+ switcher.innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>';
+ start()
+};
+motion.addEventListener('change',()=>{if(motion.matches){art.style.removeProperty('--dx');art.style.removeProperty('--dy')}start()});
+document.addEventListener('visibilitychange',start);
+function trackScroll(){progress.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,root.scrollHeight-innerHeight)))+')'}
+addEventListener('scroll',trackScroll,{passive:true});new ResizeObserver(trackScroll).observe(document.body);
+for(const el of $$('.work,.metrics')){
+ el.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||motion.matches||paused)return;
+  const r=el.getBoundingClientRect(),x=e.clientX-r.x,y=e.clientY-r.y;
+  el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
+  el.style.setProperty('--rx',(3.5-y/r.height*7)+'deg');el.style.setProperty('--ry',(x/r.width*8-4)+'deg')
+ })
+}
+const sectionObserver=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('in-view',e.isIntersecting)},{rootMargin:'45px'});
+$$('.block').forEach(el=>sectionObserver.observe(el));
+const reveals=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  if(!e.isIntersecting)continue;
+  const el=e.target;
+  el.classList.add('appear');
+  if(el.matches('.metrics>div')&&!motion.matches&&!paused){
+   const dd=el.querySelector('dd'),node=dd.firstChild,original=node.nodeValue;
+   // Animate upward into the exact value rather than flashing invented scores.
+   if(original.trim())dd.animate([{opacity:.35,transform:'translateY(12px)',filter:'blur(4px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:680,easing:'cubic-bezier(.15,.78,.2,1)'});
+  }
+  reveals.unobserve(el)
+ }
+},{threshold:.08});
+$$('.metrics>div,.section-title,.job,.work,.schools article,.other,.lesson article').forEach(el=>{
+ if(el.matches('.metrics>div,.work,.schools article'))el.style.setProperty('--delay',Array.from(el.parentNode.children).indexOf(el)*95+'ms');
+ reveals.observe(el);
+});
+$$('#mol circle[r="10"], #wave polyline').forEach((el,i)=>el.style.animationDelay=(-i*.18)+'s');
+$$('#flow path').filter((e,i)=>i%5===1).forEach((el,i)=>{
+ let pulse=el.cloneNode();pulse.setAttribute('pathLength','1');pulse.setAttribute('class','trace');
+ pulse.style.cssText='animation-delay:-'+(i*.59)+'s;stroke:#bbfff6;color:#39fbe2;opacity:.84;stroke-width:1.5';
+ el.parentNode.append(pulse)
+});
+$$('.choices button').forEach(el=>el.addEventListener('click',()=>{
+ const p=$('#prompt1');p.classList.remove('changed');void p.offsetWidth;p.classList.add('changed')
+}));
