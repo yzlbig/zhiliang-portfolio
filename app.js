@@ -27,15 +27,15 @@ function applyZoom(level,x=port.clientWidth/2,y=port.clientHeight/2){
  $('#zoom-fit').textContent=zoomLevel===1?'全图':Math.round(zoomLevel*100)+'%';
  port.classList.toggle('zoomed',zoomLevel>1);
 }
-function showFigure(key){
+function showFigure(key,initial=1){
  const f=figures[key];
  $('#viewer-title').textContent=f.title||works[key][1];
  $('#viewer-source').textContent=f.source;
  full.alt=f.alt;
- full.onload=()=>{if(viewer.open)applyZoom(1)};
+ full.onload=()=>{if(viewer.open)applyZoom(initial)};
  full.src=f.src;
  viewer.showModal();
- if(full.complete&&full.naturalWidth)applyZoom(1);
+ if(full.complete&&full.naturalWidth)applyZoom(initial);
 }
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-zoom]');
@@ -486,8 +486,26 @@ document.querySelector('#back-proof').onclick=()=>show(pointer-1);
 document.querySelector('#next-proof').onclick=()=>show(pointer+1);
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(pointer-1);if(e.key==='ArrowRight')show(pointer+1)});
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-let x,y;
-dialog.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
-dialog.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>60&&Math.abs(t.clientY-y)<45)show(pointer+(dx<0?1:-1))};
+let x,y,dragged=false;
+const inspect=document.getElementById('inspect-proof');
+inspect.onclick=e=>{
+ if(dragged&&e.detail){dragged=false;return}
+ const item=active[pointer], pic=inspect.querySelector('img');
+ figures.certificate={title:item.querySelector('b').textContent,source:item.querySelector('small').textContent,alt:pic.alt,src:pic.src};
+ showFigure('certificate',2);
+};
+inspect.ontouchstart=e=>{if(e.touches.length>1){x=null;return}dragged=false;x=e.touches[0].clientX;y=e.touches[0].clientY};
+inspect.ontouchend=e=>{if(x===null||e.touches.length)return;const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>48&&Math.abs(t.clientY-y)<Math.abs(dx)*0.7){if(e.cancelable)e.preventDefault();dragged=true;show(pointer+(dx<0?1:-1))}};
+// Handle the next tap even when a swipe suppresses the compatibility click.
+dialog.querySelectorAll('button').forEach(button=>{
+ let tap;
+ button.addEventListener('touchstart',e=>{tap=e.touches.length===1?e.touches[0]:null},{passive:true});
+ button.addEventListener('touchcancel',()=>{tap=null});
+ button.addEventListener('touchend',e=>{
+  const end=e.changedTouches[0],start=tap;tap=null;
+  if(!start||e.touches.length||!e.cancelable||Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>12)return;
+  e.preventDefault();button.click();
+ },{passive:false});
+});
 window.addEventListener('hashchange',()=>dialog.close());
 })();
