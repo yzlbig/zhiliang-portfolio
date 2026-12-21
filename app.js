@@ -122,7 +122,7 @@ function route(){
  menu(false);if(viewer.open)viewer.close();if(details.open)details.close();
  $('#guide').hidden=!tutorial;$('#portfolio').hidden=tutorial;
  document.body.classList.toggle('guide-mode',tutorial);
- document.title=tutorial?'用豆姐制作个人简历网站 · 实操教程':'余志椋 · AI Infra 算法工程师';
+ document.title=tutorial?'用豆姐制作个人简历网站 · 实操教程':'心跳收藏家 · AI Infra 算法工程师';
  const link=$('.guide-link');link.href=tutorial?'#about':'#tutorial';link.innerHTML=tutorial?icon('layers')+'返回个人简历':icon('book')+'豆姐制作教程';
  if(changed){window.scrollTo({top:0,behavior:'instant'});if(tutorial){$('#guide h1').focus({preventScroll:true});requestAnimationFrame(()=>{if(!$('#guide').hidden)window.scrollTo({top:0,behavior:'instant'})})}else{const section=sections.find(s=>s.id===location.hash.slice(1));if(section)section.scrollIntoView({behavior:'instant'})}}
  mark();

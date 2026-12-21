@@ -376,3 +376,6 @@ dialog.has-figure{width:min(940px,94%);overscroll-behavior:contain}
  .desk-choice>b{font-size:13px}
  .desk-choice>span:first-child{font-size:16px}
 }
+
+/* public nickname */
+.stage h1{font-size:clamp(64px,6.35vw,93px);letter-spacing:0;white-space:nowrap}.brand{font-weight:700}@media(max-width:680px){.stage h1{font-size:min(14.7vw,76px)}.brand{font-size:min(4.4vw,17px)}}
