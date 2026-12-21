@@ -282,3 +282,97 @@ dialog.has-figure{width:min(940px,94%);overscroll-behavior:contain}
  .prompt>div{gap:6px}.prompt>div b{font-size:16px}.prompt .copy{flex:none}
 }
 @media(max-width:365px){.prompt>div{flex-wrap:wrap}.prompt .copy{font-size:14px}.prompt{padding:14px}}
+/* Tutorial */
+#guide{--guide-width:1030px}
+#guide .wrap{max-width:var(--guide-width)}
+#guide .guide-head{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:5%;padding-block:50px 45px}
+.guide-intro{isolation:isolate}
+#guide h1{font-size:clamp(38px,4.1vw,57px);margin:7px 0 13px;letter-spacing:-.035em}
+#guide h1 span{color:#94eaff}
+#guide .guide-head p{max-width:24em;margin:0;font-size:clamp(17px,1.5vw,20px)}
+#guide .actions{margin-top:22px;gap:12px;flex-wrap:wrap}
+.guide-mode .button{white-space:nowrap;min-width:max-content;letter-spacing:normal}
+.guide-demo{position:relative;z-index:1;display:block;border:1px solid #97d9ff9e;box-shadow:0 18px 38px #08264a66;border-radius:15px;overflow:hidden;transition:transform .35s}
+.guide-demo:hover{transform:translateY(-4px)}
+.guide-demo img{width:100%;height:auto;display:block}
+.lesson article{padding-block:34px}
+.lesson h2{display:flex;align-items:center;gap:15px}
+.lesson h2 i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#9ae8ff;color:#11366d;font:700 24px "Segoe UI",sans-serif;flex:none}
+#guide .lesson p,#guide .lesson li{line-height:1.8;max-width:47em}
+.cards-demo{margin:22px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.desk-choice{position:relative;padding:16px 21px 21px;border-radius:16px;background:#142f6f91;border:1px solid #9cbcfa70;text-align:left;min-width:0}
+.desk-choice>span:first-child{font-size:21px;font-weight:650;display:block}
+.desk-choice>b{font-size:16px;font-weight:400;color:#d8e9ff}
+.desk-choice:after{content:"";position:absolute;right:19px;top:21px;border:1px solid #b3cbef;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 sans-serif}
+.desk-choice:hover,.desk-choice[aria-pressed=true]{border-color:#8cdfff;background:linear-gradient(120deg,#235caaab,#284391a6)}
+.desk-choice[aria-pressed=true]{box-shadow:0 0 0 1px #8cdfff}
+.desk-choice[aria-pressed=true]:after{content:"✓";color:#173459;background:#94eaff;border-color:#94eaff}
+.desk-shot{display:block;width:100%;margin-top:13px;background:white;overflow:hidden;border-radius:10px;position:relative;aspect-ratio:310/74}
+.desk-shot img{position:absolute;max-width:none;width:339.67742%;height:auto;display:block;pointer-events:none;user-select:none}
+.desk-shot:after{content:"";position:absolute;left:23%;right:21%;top:79%;bottom:-2px;background:#fff}
+.job-shot img{left:-6.45161%;top:-666.21622%}
+.uni-shot img{left:-119.35484%;top:-422.97297%}
+.desk-path{display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.desk-path strong{color:#a8efff}
+.desk-path .textbtn{margin:0;min-height:36px}
+#guide .prompt{background:#14367ec7;margin:17px 0 10px}
+#guide .prompt p{max-width:none}
+#guide .prompt b{font-size:19px}
+#guide .prompt .copy{min-height:38px;padding:4px 10px;border-radius:8px;background:#3268bb8c;color:#ceefff}
+#guide .choices{margin-top:18px}
+.choices button[aria-pressed=true]{background:#2568ca}
+#guide .rescue{margin-top:12px}
+#guide summary{width:100%;justify-content:space-between;line-height:1.5}
+#guide .rescue summary{justify-content:start;padding:8px 0}
+#guide .options-heading{border-top:1px solid var(--line);padding:30px 0 18px;color:#ace9ff;font-size:17px}
+#guide .guide-extra{margin:0 0 12px;padding:0 22px;border:1px solid var(--line);background:#172e6f80;border-radius:14px}
+.guide-extra summary{padding:19px 0;color:white;font-size:21px;font-weight:600}
+#guide .guide-extra[open]{padding-bottom:22px}
+#guide .guide-extra[open] summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+.guide-extra ol{padding-left:23px}.guide-extra li{margin-bottom:15px}
+.project-field{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.project-field input{border:1px solid #9ad0ff90;border-radius:9px;padding:8px 13px;color:white;font:inherit;min-width:0;max-width:100%;background:#143477}
+.project-field input::placeholder{color:#c4d9ff}
+.guide-refs{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px;color:#c6dfff;margin-top:28px}
+.guide-refs a:hover{text-decoration:underline}
+@media(max-width:800px){
+ #guide .guide-head{grid-template-columns:1fr;gap:0;padding:34px 0 28px}
+ .guide-demo{display:none}
+ #guide h1{font-size:clamp(29px,8.25vw,46px)}
+ #guide .guide-head p{max-width:32em}
+ .lesson h2{gap:10px;font-size:23px}
+ .lesson h2 i{width:31px;height:31px;font-size:20px;border-radius:9px}
+ .desk-choice{padding:13px}
+ .desk-choice>span:first-child{font-size:19px}
+ .desk-choice:after{top:16px;right:14px}
+ .lesson article{padding-block:27px}
+ .cards-demo{gap:13px}
+ #guide .prompt b{font-size:17px}
+ #guide .guide-extra{padding-inline:16px}
+ .guide-extra summary{font-size:18px}
+}
+@media(max-width:670px){
+ .cards-demo{grid-template-columns:1fr;margin-block:15px}
+ .desk-choice>span:first-child{display:inline;font-size:17px;margin-right:9px}
+ .desk-choice>b{font-size:14px}
+ .desk-choice:after{width:17px;height:17px;font-size:13px}
+ .desk-shot{margin-top:8px}
+ .lesson h2{font-size:clamp(19px,5.4vw,24px)}
+ #guide .choices{display:grid;grid-template-columns:repeat(4,max-content);gap:5px}
+ #guide .choices button{font-size:clamp(13px,3.6vw,16px);padding:7px clamp(6px,2vw,13px)}
+ #guide .prompt{padding:16px}
+ #guide .prompt .copy{font-size:14px;padding-inline:8px}
+ #guide .button{padding-inline:13px;font-size:16px}
+ #guide .button svg{width:17px}
+ #guide .actions{gap:8px}
+ #guide .guide-tag{font-size:15px}
+ .guide-extra ol{padding-left:18px}
+ .project-field{gap:8px}
+}
+@media(max-width:365px){
+ #guide .choices button{padding-inline:5px}
+ #guide .button{font-size:14px;padding-inline:10px}
+ #guide .prompt b{font-size:16px}
+ .desk-choice>b{font-size:13px}
+ .desk-choice>span:first-child{font-size:16px}
+}

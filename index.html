@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#182f67">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 1L20 13L37 1V11L24 20V34L16 39V20L3 11Z' fill='%2357baff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=figures1">
+<link rel="stylesheet" href="style.css?v=easy1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
@@ -50,7 +50,7 @@
    <h1>余志椋<span>.</span></h1>
    <h2>AI Infra 算法工程师</h2>
    <p>我在头部科技公司做大模型推理优化，<br class="desktop-br">专注低比特量化、投机解码与多卡并行。</p>
-   <div class="actions"><a class="button primary" href="resume.pdf?v=figures1" download="余志椋-AI-Infra-简历.pdf"><svg><use href="#download"/></svg>下载简历</a><button class="button" data-detail="open"><svg><use href="#github"/></svg>开源贡献</button></div>
+   <div class="actions"><a class="button primary" href="resume.pdf?v=easy1" download="余志椋-AI-Infra-简历.pdf"><svg><use href="#download"/></svg>下载简历</a><button class="button" data-detail="open"><svg><use href="#github"/></svg>开源贡献</button></div>
   </div>
  </div>
  <dl class="wrap metrics">
@@ -102,31 +102,55 @@
 <footer class="wrap"><a class="brand" href="#about"><svg class="logo"><use href="#logo"/></svg>Zhiliang Yu</a><a class="textbtn" href="#tutorial"><svg><use href="#book"/></svg>用豆包做一份自己的简历网站</a></footer>
 </main>
 <main id="guide" hidden>
- <div class="wrap guide-head"><div class="art"><img src="accelerator.png" alt=""></div>
- <div><span class="guide-tag">豆包电脑端 · 工作</span><h1 tabindex="-1">把一份简历<br>做成个人网站<span>.</span></h1><p>用简历搭好首页，再把论文框架图放进项目，让人一眼看懂你做了什么。</p>
- <div class="actions"><a class="button primary" href="guide.pdf?v=figures1" download="用豆包制作个人简历网站.pdf"><svg><use href="#download"/></svg>下载教程 PDF</a><a class="button" href="#about">返回简历</a></div></div></div>
+ <div class="wrap guide-head">
+  <div class="guide-intro">
+   <span class="guide-tag">豆包电脑端 · 工作</span>
+   <h1 tabindex="-1">用豆包做<span>简历网站</span></h1>
+   <p>准备一份简历，跟着做三步。最后双击一个文件，就能看到自己的个人主页。</p>
+   <div class="actions"><a class="button primary" href="guide.pdf?v=easy1" download="用豆包制作个人简历网站.pdf"><svg><use href="#download"/></svg>下载图文教程</a><a class="button" href="#about">看成品</a></div>
+  </div>
+  <a class="guide-demo" href="#about" aria-label="打开示例简历"><img src="homepage.jpg" width="1440" height="872" alt="做好的个人主页，左侧是姓名和岗位，右侧是芯片动效"></a>
+ </div>
  <div class="wrap lesson">
-  <article><h2>先选一个求职方向</h2><p>打开豆包电脑端，选「工作」，把公开版简历命名为 <code>resume.pdf</code> 后上传。选好方向，复制下方提示词。</p>
-   <div class="choices" aria-label="求职方向" role="group"><button aria-pressed="true">技术研发</button><button aria-pressed="false">产品运营</button><button aria-pressed="false">创意设计</button></div>
-   <div class="prompt"><div><b>生成网站</b><button class="copy" data-copy="prompt1"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt1"></p></div>
+  <article>
+   <h2><i>1</i>先选一个工作台</h2>
+   <p>打开豆包电脑版，切到「工作」，点左侧「工作台」。回到本页二选一，下一步的提示词会跟着变。</p>
+   <div class="cards-demo"><button type="button" class="desk-choice" data-bench="0" aria-pressed="true"><span>准备求职</span><b>突出实习、工作成果</b><span class="desk-shot job-shot"><img src="workbenches.png" alt="求职发展工作台，右侧是使用按钮"></span></button>
+   <button type="button" class="desk-choice" data-bench="1" aria-pressed="false"><span>还在上学</span><b>突出课程、竞赛和项目</b><span class="desk-shot uni-shot"><img src="workbenches.png" alt="高校学生工作台，右侧是使用按钮"></span></button></div>
+   <div class="desk-path"><p>在豆包右上角搜索 <strong id="desk-name">求职发展工作台</strong>，点它右侧的「使用」。</p><button type="button" class="textbtn" data-zoom="desk"><svg><use href="#enlarge"/></svg>看完整截图</button></div>
   </article>
-  <article><h2>把项目写得更具体</h2><p>把「参与模型优化」写成「我改了什么，在哪种场景下，带来了多大变化」。</p>
-   <div class="prompt"><div><b>优化项目和动效</b><button class="copy" data-copy="prompt2"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt2">请把最能代表我能力的项目放在前面，按「问题、我的做法、实际结果」组织详情。正文用 18 像素以上的字号，重点数据随滚动依次出现，项目卡片悬停时亮起，点击展开细节。手机端改成单列。返回完整的 index.html。</p></div>
+  <article>
+   <h2><i>2</i>把简历和这段话发给豆包</h2>
+   <p>在这里选岗位，不确定就选「通用」。点「复制提示词」。回到豆包，点输入框旁的「＋」添加简历，粘贴提示词，再点右下角的箭头。<br>没有简历文件？把经历写在提示词后面，一起发就行。</p>
+   <div class="choices" role="group" aria-label="按目标岗位调整提示词"><button aria-pressed="false">技术研发</button><button aria-pressed="false">产品运营</button><button aria-pressed="false">创意设计</button><button aria-pressed="true">通用</button></div>
+   <div class="prompt"><div><b>做出第一版</b><button class="copy" data-copy="prompt1"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt1"></p></div>
   </article>
-  <article id="figure-lesson"><h2>给项目配一张框架图</h2>
-   <p>从论文或答辩 PPT 里选一张总览图，导出清晰的 PNG，只保留图和图例。给图片起个好认的文件名，和 <code>index.html</code> 放在同一个文件夹里。</p>
-   <div class="figure-example">
-    <button type="button" class="paper-preview" data-zoom="phox" aria-label="放大 PHOXRefiner 框架图"><img alt="PHOXRefiner 论文图 1" loading="lazy"></button>
-    <div><span class="tag">示例 · PHOXRefiner</span><h3>一句话讲清三块内容</h3><p>左侧生成候选配体，右上角评估它和反应条件的匹配度，右下角筛出得分高、结构多样的候选，用于下一轮训练。</p>
-    <button type="button" class="textbtn" data-zoom="phox"><svg><use href="#enlarge"/></svg>放大看示例</button></div>
-   </div>
-   <p id="pair-help"></p>
-   <div class="prompt"><div><b>加入项目配图</b><button class="copy" data-copy="prompt3"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt3"></p></div>
+  <article>
+   <h2><i>3</i>打开网页，试着改一处</h2>
+   <p>在豆包的回复里找到 <code>index.html</code>。这是你的网页文件，保存到电脑后双击它。浏览器里能看到姓名、经历和项目，点开项目还能看详情，就做好了。</p>
+   <p>只改一句话，可以在豆包的网页预览里选中它，用「AI 编辑」说怎么改。想把项目挪到前面，在原任务里发下面这句话。</p>
+   <div class="prompt"><div><b>把项目往前放</b><button class="copy" data-copy="prompt2"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt2"></p></div>
+   <p class="after-edit">拿到新版后再打开，看看项目是不是已经排在自我介绍下面了。</p>
+   <details class="rescue"><summary>只看到了代码，找不到网页文件？<svg><use href="#plus"/></svg></summary><p>在原任务里补一句「请发我能下载的 index.html 网页文件。」也可以把整段网页代码粘到记事本，选「另存为」，文件名填 <code>index.html</code>，保存类型选「所有文件」，编码选 UTF-8。</p></details>
   </article>
-  <article><h2>打开你的个人主页</h2><p>如果拿到网页文件，保存后双击打开。如果拿到代码，把从 &lt;!doctype html&gt; 到 &lt;/html&gt; 的内容复制进记事本，另存为 <code>index.html</code>，文件类型选「所有文件」，编码选 UTF-8。</p>
-   <p>双击网页，点开一个项目，试着把图放大。把 <code>index.html</code>、图片和简历 PDF 一起上传到 GitHub 仓库根目录，保留文件名的大小写。启用 <a class="doclink" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Pages</a>，用手机打开生成的网址，确认配图能显示、放大后能拖动。</p>
-   <div class="actions"><button class="button primary" id="export-prompts"><svg><use href="#download"/></svg>保存我的提示词</button><a href="#about" class="button">看示例网站</a></div>
-  </article>
+  <div class="options-heading">选做 · 想再完善一点</div>
+  <details class="guide-extra" id="figure-lesson"><summary>给项目加一张图<svg><use href="#plus"/></svg></summary>
+   <p>从论文、答辩 PPT 或作品里选一张图，发到刚才的任务里。复制下面的话，在这里填项目名，再复制下方提示词。</p>
+   <div class="figure-example"><button type="button" class="paper-preview" data-zoom="phox" aria-label="放大 PHOXRefiner 框架图"><img alt="PHOXRefiner 论文图 1" loading="lazy"></button>
+    <div><span class="tag">示例 · PHOXRefiner</span><h3>让人看懂这张图</h3><p>左边生成候选，右上角打分，右下角选出表现好的候选，交给模型做下一轮训练。</p><button type="button" class="textbtn" data-zoom="phox"><svg><use href="#enlarge"/></svg>放大看示例</button></div></div>
+   <label class="project-field">你的项目名<input id="project-name" type="text" maxlength="70" placeholder="例如 PHOXRefiner" autocomplete="off"></label>
+   <div class="prompt"><div><b>把图加进项目</b><button class="copy" data-copy="prompt3"><svg><use href="#copy"/></svg>复制提示词</button></div><p id="prompt3"></p></div>
+  </details>
+  <details class="guide-extra" id="share-lesson"><summary>生成可分享的网址<svg><use href="#plus"/></svg></summary>
+   <p>自己看，打开文件就行。想把网址写进简历，可以用 GitHub Pages 发布。先检查姓名和联系方式，公开网页上的内容谁都能看。</p>
+   <ol><li>登录 GitHub，点 <a class="doclink" href="https://github.com/new" target="_blank" rel="noopener noreferrer">New repository</a>。名称填 <code>my-resume</code>，选 Public，勾选 Add README，再点 Create repository。</li>
+   <li>在仓库首页点 Add file → Upload files，把 <code>index.html</code> 拖进去，点 Commit changes。上传后它应当和 README 排在一起。</li>
+   <li>打开 Settings → Pages，在 Source 选 Deploy from a branch。分支选 main，文件夹选 / (root)，点 Save。</li>
+   <li>发布完成后刷新 Pages，点 Visit site，复制浏览器里的网址。用手机打开一次，确认图片和项目都能看到。</li></ol>
+   <a class="doclink" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">查看 GitHub 图文说明</a>
+  </details>
+  <div class="actions guide-end"><button class="button primary" id="export-prompts"><svg><use href="#download"/></svg>保存全部提示词</button><a href="#about" class="button">看示例网站</a></div>
+  <div class="guide-refs"><a href="https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh" target="_blank" rel="noopener noreferrer">豆包工作功能介绍</a><a href="https://www.thepaper.cn/newsDetail_forward_34501021" target="_blank" rel="noopener noreferrer">工作台使用说明</a></div>
  </div>
 </main>
 <dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-type"></span><button aria-label="关闭详情" id="close"><svg><use href="#closeIcon"/></svg></button></div><div id="detail-content"></div></dialog>
@@ -140,5 +164,5 @@
  <div class="zoom-port" tabindex="0" role="region" aria-label="图像，放大后可拖动或用方向键查看"><img id="full-figure" draggable="false" alt=""></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=figures1"></script>
+<script src="app.js?v=easy1"></script>
 </body></html>
