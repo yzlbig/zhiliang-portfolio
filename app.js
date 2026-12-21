@@ -460,3 +460,34 @@ function mountSky(){
  scrollSky();resize();wake()
 }
 mountSky();
+;(()=>{
+const dialog=document.querySelector('#album-view'),cards=[...document.querySelectorAll('.proof')],filters=[...document.querySelectorAll('#filters button')];
+let active=[],pointer=0;
+function select(tab){
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+ const category=tab.textContent;
+ cards.forEach((b,i)=>b.hidden=!(category==='全部'||category===b.dataset.cat||category==='精选'&&i<6));
+ active=cards.filter(b=>!b.hidden);
+ document.querySelector('#howmany').textContent=active.length+' / '+cards.length+' 张';
+}
+filters.forEach(b=>b.onclick=()=>select(b));select(filters[0]);
+function show(i){
+ pointer=(i+active.length)%active.length;
+ const c=active[pointer],title=c.querySelector('b').textContent,note=c.querySelector('small').textContent;
+ document.querySelector('#proof-title').textContent=title;
+ document.querySelector('#proof-note').textContent=note;
+ document.querySelector('#proof-count').textContent='荣誉相册　'+(pointer+1)+' / '+active.length;
+ const img=document.querySelector('#large-proof');img.src=c.querySelector('img').src;img.alt=title+' · '+note;
+ if(!dialog.open)dialog.showModal();
+}
+cards.forEach(c=>c.onclick=()=>show(active.indexOf(c)));
+dialog.querySelector('.dialog-top button').onclick=()=>dialog.close();
+document.querySelector('#back-proof').onclick=()=>show(pointer-1);
+document.querySelector('#next-proof').onclick=()=>show(pointer+1);
+dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(pointer-1);if(e.key==='ArrowRight')show(pointer+1)});
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+let x,y;
+dialog.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+dialog.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>60&&Math.abs(t.clientY-y)<45)show(pointer+(dx<0?1:-1))};
+window.addEventListener('hashchange',()=>dialog.close());
+})();
