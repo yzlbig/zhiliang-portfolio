@@ -7,7 +7,7 @@ const works={
  edit:['科技部 2030 人工智能重大项目','化学大模型知识编辑','2024.10 – 2025.10','模型里的化学知识会过时，全量重训成本又很高。如何只更新需要改变的知识，并尽可能保留已有能力？','在与浙江大学、百度的联合课题中，我构建知识编辑数据集，用因果追踪定位目标 MLP 层，进行局部权重更新，再评估编辑后的模型在下游任务中的表现。','知识编辑稳定性从 66.93% 提升到 98.88%。项目阶段成果通过科技部中期检查。']
 };
 const figures={
- desk:{src:'workbenches.png',title:'豆姐工作台',source:'电脑版',alt:'豆姐工作台列表，红色箭头指向求职发展工作台和高校学生工作台'},
+
  phox:{src:'phoxrefiner.png',source:'论文图 1',alt:'PHOXRefiner 的片段生成、双编码器打分和筛选反馈闭环',caption:'左侧只替换指定位置的片段，保留核心骨架。右上方的双编码器给候选配体打分，右下方的筛选模块兼顾得分与结构多样性，为下一轮训练挑选样本。'},
  retro:{src:'retrompa.png',source:'论文图 2',alt:'RetroMPA 的多模态预训练、反应物预测与近邻检索三个阶段',caption:'从上往下看，Mol-Former 先把分子结构和化学描述对齐。解码器根据产物和已有反应物预测下一个反应物的向量，再从分子库里找出最接近的分子。'},
  edit:{src:'knowledge-edit.png',source:'项目示意图',alt:'化学大模型知识编辑的两阶段更新与合并流程',caption:'左边的红色标记是模型原先的错误预测。先更新与这条知识有关的参数，再把改动合并到模型中。右侧的绿色标记表示更新后的答案与目标一致。'}
@@ -73,7 +73,7 @@ function putFigure(img,key){
  img.alt=figures[key].alt;
  img.src=figures[key].src;
 }
-putFigure($('#figure-lesson img'),'phox');
+
 function insertFigure(key){
  const f=figures[key],panel=document.createElement('figure');
  panel.className='paper-panel';
@@ -117,53 +117,11 @@ function mark(){
  links.forEach((l,i)=>i===idx?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'));prev=idx;
 }
 function route(){
- let tutorial=location.hash==='#tutorial';
- let changed=$('#guide').hidden===tutorial;
+ if(location.hash==='#tutorial') history.replaceState(null,'','#about');
  menu(false);if(viewer.open)viewer.close();if(details.open)details.close();
- $('#guide').hidden=!tutorial;$('#portfolio').hidden=tutorial;
- document.body.classList.toggle('guide-mode',tutorial);
- document.title=tutorial?'用豆姐制作个人简历网站 · 实操教程':'心跳收藏家 · AI Infra 算法工程师';
- const link=$('.guide-link');link.href=tutorial?'#about':'#tutorial';link.innerHTML=tutorial?icon('layers')+'返回个人简历':icon('book')+'豆姐制作教程';
- if(changed){window.scrollTo({top:0,behavior:'instant'});if(tutorial){$('#guide h1').focus({preventScroll:true});requestAnimationFrame(()=>{if(!$('#guide').hidden)window.scrollTo({top:0,behavior:'instant'})})}else{const section=sections.find(s=>s.id===location.hash.slice(1));if(section)section.scrollIntoView({behavior:'instant'})}}
  mark();
 }
 addEventListener('hashchange',route);addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);route();
-const variations=[
- '我想找技术研发岗位，请讲清技术难点、我的做法和结果。',
- '我想找产品运营岗位，请写清我为谁解决了什么问题，效果怎么样。',
- '我想找创意设计岗位，请突出代表作品、设计思路和我负责的部分。',
- '请从简历里挑出最能代表我的两段经历。'
-];
-let bench=0,direction=3;
-function setGuideText(){
- const student=bench===1;
- $('#desk-name').textContent=student?'高校学生工作台':'求职发展工作台';
- $$('.desk-choice').forEach((b,i)=>b.setAttribute('aria-pressed',i===bench));
- $$('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',i===direction));
- const focus=student?'优先展示课程项目、比赛和校园经历。':'优先展示实习、工作经历和项目成果。';
- $('#prompt1').textContent='用我的简历做一个中文个人网站。'+focus+variations[direction]+'\n开头放姓名和一句自我介绍，点开项目能看到我做了什么、结果如何。只用我提供的事实。\n用蓝紫渐变背景，字号大一点，手机上也好读。请直接给我一个叫 index.html 的文件，下载后双击就能看，所有内容都放在这一个文件里。';
- $('#prompt2').textContent='请把项目移到自我介绍下面。每个项目先显示一句成果，点开再看细节。其他地方保持原样，把更新后的 index.html 发给我。';
- const name=$('#project-name').value.trim();
- const subject=name?'「'+name+'」':'简历里和这张图对应的';
- $('#prompt3').textContent='请把刚发的图片放进'+subject+'项目的详情里。图下用一句话解释重点，点图可以放大。把图片也存进网页文件，发我新版 index.html，断网打开也能看到图。';
-}
-$$('.choices button').forEach((b,i)=>b.onclick=()=>{direction=i;setGuideText()});
-$$('.desk-choice').forEach((b,i)=>b.onclick=()=>{bench=i;setGuideText()});
-$('#project-name').oninput=setGuideText;
-setGuideText();
-let timer;function showTip(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2600)}
-$$('.copy').forEach(b=>b.onclick=async()=>{
- const el=document.getElementById(b.dataset.copy);
- try{await navigator.clipboard.writeText(el.textContent)}
- catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r);
-  let done=false;try{done=document.execCommand('copy')}catch{}if(!done){showTip('已选中文字，请手动复制');return}sel.removeAllRanges()}
- showTip('已复制提示词');b.innerHTML=icon('copy')+'已复制';setTimeout(()=>b.innerHTML=icon('copy')+'复制提示词',1800);
-});
-$('#export-prompts').onclick=()=>{
- const title=$('.choices [aria-pressed="true"]').textContent+' · 个人网站提示词';
- const data=title+'\n打开豆姐电脑版，点工作 → 工作台 → 搜索「'+$('#desk-name').textContent+'」→ 使用。\n\n1. 附上简历，发送这段话\n'+$('#prompt1').textContent+'\n\n2. 下载并双击 index.html，想调整顺序时再发\n'+$('#prompt2').textContent+'\n\n3. 想加图时，附上图片再发\n'+$('#prompt3').textContent+'\n\n4. 想分享链接时，查看教程里的 GitHub Pages 步骤\nhttps://yzlbig.github.io/zhiliang-portfolio/#tutorial';
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}));a.download=title+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-};
 function diagram(target,html){
  $(target).innerHTML='<svg aria-hidden="true" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">'+html+'</svg>'
 }
